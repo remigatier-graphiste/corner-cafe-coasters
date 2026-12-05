@@ -31,8 +31,8 @@ function escapeHtml(value) {
     .replace(/"/g, "&quot;");
 }
 
-function resolveCoasterImage(coaster) {
-  if (!coaster || !coaster.image) {
+function resolveCoasterImage(coaster, isRevealed) {
+  if (!isRevealed || !coaster || !coaster.image) {
     return PLACEHOLDER_SRC;
   }
   const clean = String(coaster.image).trim();
@@ -84,7 +84,7 @@ function renderGrid() {
 
   const filtered = state.coasters.filter((coaster) => {
     const qty = state.inventory[coaster.id] || 0;
-    const isOwned = qty > 0;
+    const isOwned = Boolean(state.user && qty > 0);
 
     if (state.rarity !== "all" && coaster.rarity !== state.rarity) {
       return false;
@@ -96,7 +96,9 @@ function renderGrid() {
     }
 
     if (query) {
-      const hay = `${coaster.id} ${coaster.name} ${coaster.rarity}`.toLowerCase();
+      // On permet la recherche par numéro ou rareté, et par nom uniquement si le coaster est obtenu
+      const searchableName = isOwned ? coaster.name : "";
+      const hay = `${coaster.id} ${searchableName} ${coaster.rarity}`.toLowerCase();
       if (!hay.includes(query)) return false;
     }
 
@@ -125,28 +127,29 @@ function renderGrid() {
   el.coastersGrid.innerHTML = filtered
     .map((coaster) => {
       const qty = state.inventory[coaster.id] || 0;
-      const isOwned = qty > 0;
-      const missingClass = state.user && !isOwned ? "is-missing" : "";
-      const imgSrc = resolveCoasterImage(coaster);
+      const isOwned = Boolean(state.user && qty > 0);
+      const displayName = isOwned ? coaster.name : "???";
+      const altText = isOwned ? coaster.name : `Coaster #${coaster.id} non découvert`;
+      const imgSrc = resolveCoasterImage(coaster, isOwned);
 
       return `
-        <article class="coaster-card ${missingClass}">
+        <article class="coaster-card ${isOwned ? "is-owned" : "is-locked"}">
           <div class="coaster-thumb-wrap">
             <img
               src="${escapeHtml(imgSrc)}"
-              alt="${escapeHtml(coaster.name)}"
-              class="coaster-thumb"
+              alt="${escapeHtml(altText)}"
+              class="coaster-thumb ${isOwned ? "" : "mystery-thumb"}"
               loading="lazy"
               onerror="this.onerror=null;this.src='${PLACEHOLDER_SRC}';"
             />
-            ${state.user && isOwned ? `<span class="qty-badge">×${qty}</span>` : ""}
+            ${isOwned ? `<span class="qty-badge">×${qty}</span>` : `<span class="lock-badge">?</span>`}
           </div>
           <div class="coaster-body">
             <div class="coaster-meta">
               <span>#${escapeHtml(coaster.id)}</span>
               <span class="rarity-tag">${escapeHtml(coaster.rarity || "Standard")}</span>
             </div>
-            <h2 class="coaster-name">${escapeHtml(coaster.name)}</h2>
+            <h2 class="coaster-name ${isOwned ? "" : "mystery-name"}">${escapeHtml(displayName)}</h2>
           </div>
         </article>
       `;
