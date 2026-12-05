@@ -1,1 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corner Coasters — Pokédex Origins</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-badge">CORNER CAFE • SET ORIGINS</div>
+        <h1 class="site-title">Corner Coasters</h1>
+        <p class="site-subtitle">Collection officielle &amp; registre des coasters du serveur</p>
+      </div>
 
+      <div id="auth-box" class="auth-box">
+        <a href="/api/auth/login" class="btn btn-discord">Se connecter avec Discord</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <section id="player-hud" class="player-hud hidden" aria-label="Progression du joueur">
+      <div class="hud-top">
+        <div>
+          <span class="hud-label">Progression — Set Origins</span>
+          <strong id="progress-text" class="hud-value">0 / 0 (0 %)</strong>
+        </div>
+        <div class="streak-pill" title="Série quotidienne">
+          <span>Série :</span>
+          <strong id="streak-value">0 j</strong>
+        </div>
+      </div>
+      <div class="progress-track">
+        <div id="progress-bar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Recherche et filtres">
+      <div class="search-wrap">
+        <input
+          id="search-input"
+          type="search"
+          class="search-input"
+          placeholder="Rechercher un coaster par nom ou numéro..."
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="filters-row">
+        <div id="rarity-filters" class="filter-group" role="group" aria-label="Filtrer par rareté">
+          <button type="button" class="chip active" data-rarity="all">Toutes</button>
+          <button type="button" class="chip" data-rarity="Carton">Carton</button>
+          <button type="button" class="chip" data-rarity="Bois">Bois</button>
+          <button type="button" class="chip" data-rarity="Ardoise">Ardoise</button>
+          <button type="button" class="chip" data-rarity="Céramique">Céramique</button>
+          <button type="button" class="chip" data-rarity="Métal">Métal</button>
+          <button type="button" class="chip" data-rarity="Diamant">Diamant</button>
+        </div>
+
+        <div id="status-filters" class="filter-group hidden" role="group" aria-label="Filtrer par possession">
+          <button type="button" class="chip active" data-status="all">Tous</button>
+          <button type="button" class="chip" data-status="owned">Possédés</button>
+          <button type="button" class="chip" data-status="missing">Manquants</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="status-banner" class="status-banner">Chargement de la collection...</div>
+
+    <section id="coasters-grid" class="coasters-grid" aria-live="polite"></section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
