@@ -298,6 +298,11 @@ body {
   opacity: 0.68;
 }
 
+.coaster-card.is-locked {
+  opacity: 0.72;
+  border-style: dashed;
+}
+
 .coaster-thumb-wrap {
   position: relative;
   aspect-ratio: 1 / 1;
@@ -314,6 +319,10 @@ body {
   object-fit: cover;
 }
 
+.mystery-thumb {
+  filter: grayscale(100%) brightness(0.55);
+}
+
 .qty-badge {
   position: absolute;
   top: 0.6rem;
@@ -321,6 +330,19 @@ body {
   background: rgba(6, 37, 53, 0.9);
   border: 1px solid rgba(45, 212, 191, 0.5);
   color: var(--accent-teal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.18rem 0.55rem;
+  border-radius: 999px;
+}
+
+.lock-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: rgba(6, 37, 53, 0.88);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
   font-size: 0.78rem;
   font-weight: 700;
   padding: 0.18rem 0.55rem;
@@ -352,6 +374,11 @@ body {
   font-size: 1rem;
   font-weight: 700;
   color: var(--accent-cream);
+}
+
+.mystery-name {
+  color: var(--text-muted);
+  letter-spacing: 0.14em;
 }
 
 .empty-state {
